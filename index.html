@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="SonnenVergleich">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<title>SonnenVergleich</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js"></script>
+<style>
+  body { margin:0; padding:12px; background:#1a1c23; color:#fff; font-family:-apple-system,BlinkMacSystemFont,sans-serif; }
+  .head { display:flex; justify-content:space-between; align-items:center; font-size:13px; color:#aaa; margin-bottom:10px; }
+  .card { background:#242731; border-radius:14px; padding:12px; margin-bottom:14px; }
+  h2 { font-size:15px; margin:0 0 4px 0; }
+  .sub { font-size:12px; color:#ccc; margin-bottom:8px; }
+  .dot-b { color:#1f77b4; } .dot-o { color:#ff7f0e; }
+  .chart-wrap { position:relative; height:235px; width:100%; }
+</style>
+</head>
+<body>
+<div class="head"><span>Sonnenstunden-Vergleich</span><span>Stand: 11.12.2026 06:54 Uhr</span></div>
+<div class="card">
+  <h2>Oberallgäu (DE)</h2>
+  <div class="sub"><span class="dot-b">■</span> Messung (14d): <b>43.0 h</b> &nbsp;|&nbsp; <span class="dot-o">■</span> Vorhersage (7d): <b>18.2 h</b></div>
+  <div class="chart-wrap"><canvas id="c1"></canvas></div>
+</div>
+<div class="card">
+  <h2>Maspalomas (Gran Canaria)</h2>
+  <div class="sub"><span class="dot-b">■</span> Satellit (14d): <b>137.5 h</b> &nbsp;|&nbsp; <span class="dot-o">■</span> Vorhersage (7d): <b>58.6 h</b></div>
+  <div class="chart-wrap"><canvas id="c2"></canvas></div>
+</div>
+<script>
+Chart.register(ChartDataLabels);
+function mk(id, labels, data, colors) {
+  new Chart(document.getElementById(id), {
+    type: 'bar',
+    data: { labels: labels, datasets: [{ data: data, backgroundColor: colors, borderRadius: 4 }] },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      layout: { padding: { top: 18 } },
+      plugins: {
+        legend: { display: false },
+        datalabels: {
+          color: '#eee',
+          anchor: 'end',
+          align: 'end',
+          offset: -2,
+          font: { size: 9, weight: 'bold' },
+          formatter: v => v > 0 ? v.toFixed(1) : ''
+        },
+        tooltip: { callbacks: { label: ctx => ctx.parsed.y + ' Std.' } }
+      },
+      scales: {
+        x: { ticks: { color: '#bbb', font: { size: 10 } }, grid: { display: false } },
+        y: { beginAtZero: true, max: 14.5, ticks: { color: '#bbb', callback: v => v + 'h' }, grid: { color: '#333' } }
+      }
+    }
+  });
+}
+mk('c1', ["27.11.", "28.11.", "29.11.", "30.11.", "01.12.", "02.12.", "03.12.", "04.12.", "05.12.", "06.12.", "07.12.", "08.12.", "09.12.", "10.12.", "11.12.", "12.12.", "13.12.", "14.12.", "15.12.", "16.12."], [0.0, 1.47, 6.73, 0.0, 0.0, 8.0, 7.87, 2.7, 5.52, 1.5, 7.4, 1.82, 0.0, 0.0, 0.0, 4.98, 0.0, 0.0, 5.65, 7.54], ["#1f77b4", "#1f77b4", "#1f77b4", "#1f77b4", "#1f77b4", "#1f77b4", "#1f77b4", "#1f77b4", "#1f77b4", "#1f77b4", "#1f77b4", "#1f77b4", "#1f77b4", "#1f77b4", "#ff7f0e", "#ff7f0e", "#ff7f0e", "#ff7f0e", "#ff7f0e", "#ff7f0e"]);
+mk('c2', ["27.11.", "28.11.", "29.11.", "30.11.", "01.12.", "02.12.", "03.12.", "04.12.", "05.12.", "06.12.", "07.12.", "08.12.", "09.12.", "10.12.", "11.12.", "12.12.", "13.12.", "14.12.", "15.12.", "16.12.", "17.12."], [10.0, 10.0, 10.0, 10.0, 10.0, 10.0, 10.0, 10.0, 10.0, 10.0, 8.95, 8.58, 10.0, 10.0, 10.0, 10.0, 8.58, 0.0, 10.0, 10.0, 10.0], ["#1f77b4", "#1f77b4", "#1f77b4", "#1f77b4", "#1f77b4", "#1f77b4", "#1f77b4", "#1f77b4", "#1f77b4", "#1f77b4", "#1f77b4", "#1f77b4", "#1f77b4", "#1f77b4", "#ff7f0e", "#ff7f0e", "#ff7f0e", "#ff7f0e", "#ff7f0e", "#ff7f0e", "#ff7f0e"]);
+</script>
+</body>
+</html>
